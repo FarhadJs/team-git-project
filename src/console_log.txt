@@ -1,0 +1,128 @@
+➜  mini-projects git clone git@github.com:FarhadJs/team-git-project.git
+Cloning into 'team-git-project'...
+remote: Enumerating objects: 3, done.
+remote: Counting objects: 100% (3/3), done.
+remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (3/3), done.
+➜  mini-projects cd team-git-project
+➜  team-git-project git:(main) git checkout -b feature-a
+Switched to a new branch 'feature-a'
+➜  team-git-project git:(feature-a) nano team_project.txt
+➜  team-git-project git:(feature-a) ✗ git commit -a -m "feat: add Feature A" && git push -u origin feature-a
+[feature-a ecf0d87] feat: add Feature A
+ 1 file changed, 2 insertions(+)
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Writing objects: 100% (3/3), 309 bytes | 309.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+remote:
+remote: Create a pull request for 'feature-a' on GitHub by visiting:
+remote:      https://github.com/FarhadJs/team-git-project/pull/new/feature-a
+remote:
+To github.com:FarhadJs/team-git-project.git
+ * [new branch]      feature-a -> feature-a
+branch 'feature-a' set up to track 'origin/feature-a'.
+➜  team-git-project git:(feature-a) git pull origin main
+remote: Enumerating objects: 5, done.
+remote: Counting objects: 100% (5/5), done.
+remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+Unpacking objects: 100% (3/3), 952 bytes | 952.00 KiB/s, done.
+From github.com:FarhadJs/team-git-project
+ * branch            main       -> FETCH_HEAD
+   c9215f0..3e9f977  main       -> origin/main
+hint: You have divergent branches and need to specify how to reconcile them.
+hint: You can do so by running one of the following commands sometime before
+hint: your next pull:
+hint:
+hint:   git config pull.rebase false  # merge
+hint:   git config pull.rebase true   # rebase
+hint:   git config pull.ff only       # fast-forward only
+hint:
+hint: You can replace "git config" with "git config --global" to set a default
+hint: preference for all repositories. You can also pass --rebase, --no-rebase,
+hint: or --ff-only on the command line to override the configured default per
+hint: invocation.
+fatal: Need to specify how to reconcile divergent branches.
+➜  team-git-project git:(feature-a) git pull --no-rebase origin main
+From github.com:FarhadJs/team-git-project
+ * branch            main       -> FETCH_HEAD
+Auto-merging team_project.txt
+CONFLICT (content): Merge conflict in team_project.txt
+Automatic merge failed; fix conflicts and then commit the result.
+➜  team-git-project git:(feature-a) ✗ git status
+On branch feature-a
+Your branch is up to date with 'origin/feature-a'.
+
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+        both modified:   team_project.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+➜  team-git-project git:(feature-a) ✗ nano team_project.txt
+➜  team-git-project git:(feature-a) ✗ nano team_project.txt
+➜  team-git-project git:(feature-a) ✗ git add team_project.txt && git commit -m "resolve: merge conflict between feature A and B" && git push origin feature-a
+[feature-a b4ee81e] resolve: merge conflict between feature A and B
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 358 bytes | 358.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To github.com:FarhadJs/team-git-project.git
+   ecf0d87..b4ee81e  feature-a -> feature-a
+➜  team-git-project git:(feature-a) git checkout main
+Switched to branch 'main'
+Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+➜  team-git-project git:(main) git pull origin main
+From github.com:FarhadJs/team-git-project
+ * branch            main       -> FETCH_HEAD
+Updating c9215f0..3e9f977
+Fast-forward
+ team_project.txt | 1 +
+ 1 file changed, 1 insertion(+)
+➜  team-git-project git:(main) git checkout -b feature-rebase
+Switched to a new branch 'feature-rebase'
+➜  team-git-project git:(feature-rebase) nano team_project.txt
+➜  team-git-project git:(feature-rebase) ✗ git commit -a -m "feat: add small improvement (feature C)"
+[feature-rebase c2af89d] feat: add small improvement (feature C)
+ 1 file changed, 2 insertions(+)
+➜  team-git-project git:(feature-rebase) git rebase main
+Current branch feature-rebase is up to date.
+➜  team-git-project git:(feature-rebase) git log --oneline --graph --all
+
+[1]  + 24980 suspended  git log --oneline --graph --all
+➜  team-git-project git:(feature-rebase) git push -u origin feature-rebase
+ssh: Could not resolve hostname ssh.github.com: Temporary failure in name resolution
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+➜  team-git-project git:(feature-rebase) git push -u origin feature-rebase
+Connection closed by 140.82.121.36 port 443
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+➜  team-git-project git:(feature-rebase) git push -u origin feature-rebase
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 343 bytes | 343.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+remote:
+remote: Create a pull request for 'feature-rebase' on GitHub by visiting:
+remote:      https://github.com/FarhadJs/team-git-project/pull/new/feature-rebase
+remote:
+To github.com:FarhadJs/team-git-project.git
+ * [new branch]      feature-rebase -> feature-rebase
+branch 'feature-rebase' set up to track 'origin/feature-rebase'.
+➜  team-git-project git:(feature-rebase) git log --oneline --graph --all
+
+[2]  + 28158 suspended  git log --oneline --graph --all
+➜  team-git-project git:(feature-rebase)
